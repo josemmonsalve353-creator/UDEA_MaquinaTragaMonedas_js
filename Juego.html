@@ -1,0 +1,53 @@
+<!DOCTYPE html >
+<html lang="es" ng-app="JuegoTragaMonedas">
+<head>
+  <title>Maquina Traga Monedas</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  <script src="js/juego.js"></script>
+  <script src="js/figura.js"></script>
+  <link href="estilos/estilos.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body ng-controller="ControladorJuegoTragaMonedas">
+  
+  <div id="titulo">Mini traga Monedas</div>
+
+  <div id="contenedor">
+    <div id="mesa">
+      <ul>
+        <li ng-repeat="f in figuras"  class="figura">
+          <img src="{{f.getImagen()}}" width="150" height="150"/>
+        </li>
+      </ul>
+    </div>
+
+    <button id="btnGirar" href="#"  ng-click="girar()">
+        <img src="imagenes/palanca.jpg" alt="Girar">
+        <span>Girar</span>
+    </button>
+  </div>
+
+  
+
+  <div id="Mensajes">
+    <button class="btn_reiniciar" ng-click="ReiniciarContador()">Reiniciar Contador</button>
+
+    <h1 ng-class="{
+        'ganaste': mensaje === '¡Ganaste!',
+        'casi': mensaje === 'Casi!',
+        'perdiste': mensaje === 'Perdiste',
+        'girar': mensaje === 'Gira la Maquina'
+      }">
+      {{mensaje}}
+    </h1>
+
+    <h3>Puntaje Ganaste: {{puntajeGanaste}}</h3>
+    <h3>Puntaje Perdiste: {{puntajePerdiste}}</h3>
+    <h3>Puntaje Casi: {{puntajeCasi}}</h3>
+
+    
+
+  </div>
+
+</body>
+</html>
